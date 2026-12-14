@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Báo cáo timsobimat.py — 5.1. Lập trình giao diện GUI cơ bản bằng Tkinter</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 16mm 15mm 16mm 15mm;
+    @top-left {
+      content: "Báo cáo ứng dụng timsobimat.py — Chủ đề 5.1 (Tkinter GUI)";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748B;
+      border-bottom: 0.5pt solid #CBD5E1;
+      padding-bottom: 4pt;
+    }
+    @top-right {
+      content: "Trò chơi Đoán số bí mật";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748B;
+      border-bottom: 0.5pt solid #CBD5E1;
+      padding-bottom: 4pt;
+      white-space: nowrap;
+    }
+    @bottom-left {
+      content: "5.1. Lập trình giao diện GUI cơ bản bằng Tkinter (Python 3)";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748B;
+      border-top: 0.5pt solid #CBD5E1;
+      padding-top: 4pt;
+    }
+    @bottom-right {
+      content: "Trang " counter(page) " / " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #334155;
+      border-top: 0.5pt solid #CBD5E1;
+      padding-top: 4pt;
+      white-space: nowrap;
+    }
+  }
+
+  @page :first {
+    margin: 14mm 15mm 14mm 15mm;
+    @top-left { content: none; border: none; }
+    @top-right { content: none; border: none; }
+    @bottom-left { content: none; border: none; }
+    @bottom-right { content: none; border: none; }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: #1E293B;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Cover */
+  .cover {
+    height: 267mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+  }
+
+  .cover-banner {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%);
+    color: #FFFFFF;
+    padding: 22px 26px;
+    border-radius: 10px;
+  }
+
+  .cover-kicker {
+    font-size: 9.5pt;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #93C5FD;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .cover-title {
+    font-size: 21pt;
+    font-weight: 800;
+    line-height: 1.22;
+    margin: 0 0 8px 0;
+  }
+
+  .cover-sub {
+    font-size: 10.6pt;
+    color: #E2E8F0;
+    margin: 0;
+    line-height: 1.42;
+  }
+
+  .cover-hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 14px;
+    align-items: center;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+
+  .cover-hero img {
+    width: 100%;
+    max-width: 235px;
+    border: 1px solid #94A3B8;
+    border-radius: 5px;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
+    display: block;
+    margin: 0 auto;
+  }
+
+  .cover-box {
+    border: 1px solid #CBD5E1;
+    background: #F8FAFC;
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+
+  .cover-box h3 {
+    margin: 0 0 6px 0;
+    color: #1E3A8A;
+    font-size: 11pt;
+    border-bottom: 1.5px solid #DBEAFE;
+    padding-bottom: 3px;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 9.2pt;
+  }
+
+  .toc-list li {
+    padding: 2.5px 0;
+    border-bottom: 1px dashed #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .toc-list li span { color: #64748B; font-size: 8.8pt; }
+
+  .cover-footer {
+    text-align: center;
+    font-size: 9pt;
+    color: #64748B;
+    border-top: 1px solid #CBD5E1;
+    padding-top: 8px;
+  }
+
+  /* Headings */
+  h1.sec-title {
+    font-size: 14.8pt;
+    color: #0F172A;
+    background: #EFF6FF;
+    border-left: 5px solid #2563EB;
+    padding: 8px 13px;
+    border-radius: 0 6px 6px 0;
+    margin: 14px 0 9px 0;
+    page-break-after: avoid;
+  }
+
+  h2.sub-title {
+    font-size: 11.6pt;
+    color: #1E3A8A;
+    border-bottom: 1px solid #DBEAFE;
+    padding-bottom: 3px;
+    margin: 12px 0 7px 0;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 7px 0;
+    text-align: justify;
+  }
+
+  ul, ol {
+    margin: 4px 0 8px 0;
+    padding-left: 20px;
+  }
+
+  li { margin-bottom: 3px; }
+
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+    background: #F1F5F9;
+    color: #0F172A;
+    padding: 1px 4px;
+    border-radius: 3px;
+    border: 0.5px solid #E2E8F0;
+  }
+
+  pre {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.38;
+    background: #0F172A;
+    color: #E2E8F0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 6px 0 8px 0;
+    break-inside: avoid;
+    border-left: 4px solid #3B82F6;
+  }
+
+  .kw { color: #93C5FD; font-weight: bold; }
+  .str { color: #86EFAC; }
+  .cmt { color: #94A3B8; font-style: italic; }
+  .fn { color: #FDE047; }
+  .num { color: #FCA5A5; }
+
+  .callout {
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 7px 0 9px 0;
+    font-size: 9.4pt;
+    break-inside: avoid;
+  }
+  .callout-info { background: #EFF6FF; border-left: 4px solid #2563EB; color: #1E3A8A; }
+  .callout-tip  { background: #ECFDF5; border-left: 4px solid #10B981; color: #065F46; }
+  .callout-warn { background: #FFFBEB; border-left: 4px solid #F59E0B; color: #92400E; }
+  .callout > strong:first-child { display: block; margin-bottom: 2px; }
+
+  .figure {
+    border: 1px solid #CBD5E1;
+    background: #F8FAFC;
+    border-radius: 7px;
+    padding: 8px 10px 7px 10px;
+    margin: 8px 0 10px 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+
+  .figure img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #94A3B8;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    background: #FFFFFF;
+  }
+
+  .figcaption {
+    font-size: 8.8pt;
+    color: #475569;
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .figcaption b { color: #0F172A; font-style: normal; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+
+  .subfig {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 5px;
+    padding: 6px;
+    text-align: center;
+  }
+
+  .subfig img {
+    width: 100%;
+    height: auto;
+  }
+
+  .subfig-cap {
+    font-size: 8.3pt;
+    color: #334155;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .subfig-cap code {
+    white-space: nowrap;
+  }
+
+  .split-code-img {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 12px;
+    align-items: center;
+    margin: 6px 0 10px 0;
+    break-inside: avoid;
+  }
+
+  .split-code-img .figure {
+    margin: 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7px 0 10px 0;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+
+  th {
+    background: #1E3A8A;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 5.5px 8px;
+    border: 1px solid #1E3A8A;
+  }
+
+  td {
+    padding: 5px 8px;
+    border: 1px solid #CBD5E1;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  .badge-line {
+    display: inline-block;
+    background: #DBEAFE;
+    color: #1E40AF;
+    font-weight: 700;
+    font-size: 8.4pt;
+    padding: 1px 7px;
+    border-radius: 10px;
+    margin-left: 6px;
+  }
+
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ==================== TRANG 1: BÌA ==================== -->
+<div class="cover">
+  <div>
+    <div class="cover-banner">
+      <div class="cover-kicker">BÁO CÁO THỰC HÀNH — CHỦ ĐỀ 5.1: LẬP TRÌNH GIAO DIỆN GUI CƠ BẢN BẰNG TKINTER</div>
+      <h1 class="cover-title">Phân tích trực quan ứng dụng “Trò chơi Đoán số bí mật” (<code>timsobimat.py</code>)</h1>
+      <p class="cover-sub">
+        Minh họa từng đoạn mã nguồn theo hướng trực quan: giải phẫu thành phần Widget, tiến trình dựng cửa sổ từng bước, sơ đồ thuật toán và ảnh chụp thực thi cho mọi trạng thái.
+      </p>
+    </div>
+
+    <div class="cover-hero" style="margin-top: 12px;">
+      <div>
+        <h3 style="margin: 0 0 6px 0; color: #1E3A8A; font-size: 11.5pt;">Tổng quan sản phẩm thực nghiệm</h3>
+        <p style="font-size: 9.4pt; margin-bottom: 6px;">
+          Tệp nguồn <strong><code>timsobimat.py</code></strong> (63 dòng) xây dựng trò chơi đoán 4 chữ số khác nhau (kiểu <em>Bulls &amp; Cows</em>) hoàn toàn bằng thư viện chuẩn <code>tkinter</code> và <code>random</code> của Python.
+        </p>
+        <ul style="font-size: 9.1pt; margin: 0; padding-left: 18px;">
+          <li><strong>Cửa sổ chính:</strong> <code>tk.Tk()</code> kích thước <code>360x450</code></li>
+          <li><strong>Widget sử dụng:</strong> <code>Label</code> (4), <code>Entry</code> (1), <code>Button</code> (2)</li>
+          <li><strong>Quản lý bố cục:</strong> <code>pack(pady=...)</code> xếp dọc</li>
+          <li><strong>Xử lý sự kiện:</strong> Tham số <code>command</code> + <code>.config()</code></li>
+        </ul>
+      </div>
+      <div>
+        <img src="images/overview_active.png" alt="Giao diện timsobimat.py">
+      </div>
+    </div>
+
+    <div class="cover-box" style="margin-top: 10px;">
+      <h3>Mục lục báo cáo (Phương pháp tiếp cận: Nhiều hình ảnh — Ít mã nguồn)</h3>
+      <ul class="toc-list">
+        <li><strong>Phần 1. Giới thiệu bài toán &amp; Giải phẫu giao diện <code>timsobimat.py</code></strong><span>Sơ đồ kiến trúc &amp; UI Anatomy</span></li>
+        <li><strong>Phần 2. Khởi tạo thư viện &amp; Biến trạng thái (Dòng 1–6)</strong><span>Minh họa <code>random.sample</code></span></li>
+        <li><strong>Phần 3. Dựng giao diện GUI từng bước (Dòng 44–63)</strong><span>5 ảnh chụp quá trình lắp ghép Widget</span></li>
+        <li><strong>Phần 4. Đọc ô nhập &amp; Kiểm tra hợp lệ đầu vào (Dòng 8–14)</strong><span>Ảnh minh họa 4 tình huống kiểm thử</span></li>
+        <li><strong>Phần 5. Thuật toán đếm số đúng &amp; Ghi lịch sử (Dòng 16–28)</strong><span>So khớp ký tự &amp; Trước/Sau lượt chơi</span></li>
+        <li><strong>Phần 6. Phản hồi màu kết quả &amp; Đặt lại trò chơi (Dòng 30–42)</strong><span>Trạng thái Xanh/Đỏ/Đen &amp; <code>choi_lai()</code></span></li>
+        <li><strong>Phần 7. Tổng kết kiến thức 5.1, Hạn chế &amp; Bản cải tiến</strong><span>So sánh bản gốc vs bản nâng cấp</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    Báo cáo chuyên đề 5.1 — Lập trình GUI cơ bản bằng Python Tkinter &bull; Tệp phân tích: <code>BaitapLon/timsobimat.py</code>
+  </div>
+</div>
+
+<!-- ==================== PHẦN 1 ==================== -->
+<h1 class="sec-title">Phần 1. Giới thiệu bài toán &amp; Giải phẫu giao diện <code>timsobimat.py</code></h1>
+
+<h2 class="sub-title">1.1. Mô tả trò chơi và kiến trúc hướng sự kiện</h2>
+<p>
+  Ứng dụng <code>timsobimat.py</code> mô phỏng trò chơi giải mã logic: máy tính tự động chọn ngẫu nhiên <strong>4 chữ số khác nhau</strong> (ví dụ <code>"1793"</code>). Ở mỗi lượt, người chơi nhập một chuỗi 4 chữ số vào ô nhập liệu và nhấn nút <strong>“Kiểm tra”</strong>. Chương trình không chạy tuần tự một lần rồi thoát như chương trình console, mà vận hành theo <strong>vòng lặp sự kiện <code>mainloop()</code></strong> của Tkinter: cửa sổ luôn mở và chờ người dùng bấm một trong hai nút chức năng là <code>Kiểm tra</code> (gọi hàm <code>doan_so</code>) hoặc <code>Chơi lại</code> (gọi hàm <code>choi_lai</code>).
+</p>
+
+<div class="figure">
+  <svg viewBox="0 0 700 165" width="96%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <defs>
+      <marker id="ar1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L7,3 z" fill="#2563EB"/>
+      </marker>
+    </defs>
+    <rect x="12" y="42" width="128" height="66" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+    <text x="76" y="66" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1E3A8A">1. Khởi tạo</text>
+    <text x="76" y="83" text-anchor="middle" font-size="9" fill="#334155">Sinh bi_mat (4 số)</text>
+    <text x="76" y="96" text-anchor="middle" font-size="9" fill="#334155">so_lan=0, lich_su=""</text>
+
+    <line x1="140" y1="75" x2="174" y2="75" stroke="#2563EB" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+    <rect x="177" y="42" width="136" height="66" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
+    <text x="245" y="66" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1E3A8A">2. Dựng cửa sổ</text>
+    <text x="245" y="83" text-anchor="middle" font-size="9" fill="#334155">cua_so = tk.Tk()</text>
+    <text x="245" y="96" text-anchor="middle" font-size="9" fill="#334155">4 Label, 1 Entry, 2 Button</text>
+
+    <line x1="313" y1="75" x2="347" y2="75" stroke="#2563EB" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+    <rect x="350" y="34" width="146" height="82" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="423" y="58" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0F172A">3. Vòng lặp sự kiện</text>
+    <text x="423" y="75" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0F766E">cua_so.mainloop()</text>
+    <text x="423" y="92" text-anchor="middle" font-size="8.5" fill="#475569">Chờ thao tác chuột</text>
+    <text x="423" y="105" text-anchor="middle" font-size="8.5" fill="#475569">lên các Button</text>
+
+    <line x1="496" y1="58" x2="532" y2="38" stroke="#2563EB" stroke-width="1.6" marker-end="url(#ar1)"/>
+    <line x1="496" y1="92" x2="532" y2="114" stroke="#2563EB" stroke-width="1.6" marker-end="url(#ar1)"/>
+
+    <rect x="535" y="12" width="152" height="52" rx="7" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.6"/>
+    <text x="611" y="33" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">Nút "Kiểm tra"</text>
+    <text x="611" y="49" text-anchor="middle" font-size="9" fill="#15803D">Gọi hàm doan_so()</text>
+
+    <rect x="535" y="92" width="152" height="52" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+    <text x="611" y="113" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400E">Nút "Chơi lại"</text>
+    <text x="611" y="129" text-anchor="middle" font-size="9" fill="#B45309">Gọi hàm choi_lai()</text>
+  </svg>
+  <div class="figcaption"><b>Hình 1.1:</b> Sơ đồ kiến trúc tổng thể của chương trình hướng sự kiện <code>timsobimat.py</code>.</div>
+</div>
+
+<h2 class="sub-title">1.2. Giải phẫu trực quan các thành phần trên màn hình</h2>
+<p>
+  Cửa sổ chính của <code>timsobimat.py</code> có kích thước cố định ban đầu là <strong>360 × 450 pixel</strong>. Toàn bộ 7 widget con bên trong được xếp thẳng hàng từ trên xuống dưới bằng trình quản lý bố cục <code>pack()</code>, căn giữa theo chiều ngang và cách nhau bằng tham số khoảng đệm dọc <code>pady</code>.
+</p>
+
+<div class="figure">
+  <div class="grid-2" style="align-items: center;">
+    <div>
+      <img src="images/overview_active.png" alt="Ảnh thực tế timsobimat.py" style="max-width: 245px;">
+    </div>
+    <div>
+      <svg viewBox="0 0 330 340" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+        <rect x="10" y="6" width="310" height="328" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+        <rect x="10" y="6" width="310" height="24" rx="4" fill="#E2E8F0" stroke="#475569"/>
+        <text x="22" y="22" font-size="9.5" font-weight="bold" fill="#0F172A">Thanh tiêu đề: "Đoán số bí mật"</text>
+
+        <rect x="35" y="40" width="260" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB"/>
+        <text x="165" y="58" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1E3A8A">1. Label Tiêu đề (Arial 12 bold, pady=10)</text>
+
+        <rect x="35" y="76" width="260" height="24" rx="4" fill="#EFF6FF" stroke="#3B82F6"/>
+        <text x="165" y="92" text-anchor="middle" font-size="9" fill="#1E40AF">2. Label Hướng dẫn nhập 4 chữ số</text>
+
+        <rect x="95" y="108" width="140" height="32" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+        <text x="165" y="128" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400E">3. Entry o_nhap (width=10)</text>
+
+        <rect x="105" y="148" width="120" height="26" rx="4" fill="#DCFCE7" stroke="#16A34A"/>
+        <text x="165" y="165" text-anchor="middle" font-size="9" font-weight="bold" fill="#166534">4. Button "Kiểm tra"</text>
+
+        <rect x="105" y="182" width="120" height="26" rx="4" fill="#DCFCE7" stroke="#16A34A"/>
+        <text x="165" y="199" text-anchor="middle" font-size="9" font-weight="bold" fill="#166534">5. Button "Chơi lại"</text>
+
+        <rect x="35" y="218" width="260" height="28" rx="4" fill="#FCE7F3" stroke="#DB2777"/>
+        <text x="165" y="236" text-anchor="middle" font-size="9" font-weight="bold" fill="#9D174D">6. Label nhan_ket_qua (fg đổi màu)</text>
+
+        <rect x="35" y="256" width="260" height="64" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-dasharray="4,2"/>
+        <text x="165" y="280" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">7. Label nhan_lich_su</text>
+        <text x="165" y="296" text-anchor="middle" font-size="8.5" fill="#475569">(justify="left", nối dồn từng lượt)</text>
+      </svg>
+    </div>
+  </div>
+  <div class="figcaption"><b>Hình 1.2:</b> Đối chiếu giao diện thực tế đang chạy (trái) và sơ đồ giải phẫu 7 thành phần Widget (phải).</div>
+</div>
+
+<div class="page-break"></div>
+<h2 class="sub-title">1.3. Bản đồ cấu trúc 63 dòng mã nguồn của <code>timsobimat.py</code></h2>
+<p>
+  Thay vì đọc dàn trải toàn bộ tệp mã nguồn, sơ đồ dưới đây chia 63 dòng của <code>timsobimat.py</code> thành <strong>4 khối chức năng trực quan</strong> giúp người học dễ dàng định vị từng đoạn code trước khi đi vào ảnh minh họa chi tiết ở các phần sau.
+</p>
+
+<div class="figure">
+  <svg viewBox="0 0 700 180" width="96%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <rect x="12" y="12" width="158" height="152" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+    <rect x="12" y="12" width="158" height="28" rx="6" fill="#2563EB"/>
+    <text x="91" y="30" text-anchor="middle" font-size="10" font-weight="bold" fill="white">Khối 1 (Dòng 1–6)</text>
+    <text x="91" y="58" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1E3A8A">Khởi tạo dữ liệu</text>
+    <text x="91" y="78" text-anchor="middle" font-size="8.5" fill="#334155">• import random, tk</text>
+    <text x="91" y="94" text-anchor="middle" font-size="8.5" fill="#334155">• Sinh chuỗi bi_mat</text>
+    <text x="91" y="110" text-anchor="middle" font-size="8.5" fill="#334155">• so_lan = 0</text>
+    <text x="91" y="126" text-anchor="middle" font-size="8.5" fill="#334155">• lich_su = ""</text>
+    <text x="91" y="150" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#2563EB">→ Xem Phần 2</text>
+
+    <rect x="184" y="12" width="162" height="152" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.8"/>
+    <rect x="184" y="12" width="162" height="28" rx="6" fill="#0F766E"/>
+    <text x="265" y="30" text-anchor="middle" font-size="10" font-weight="bold" fill="white">Khối 2 (Dòng 8–33)</text>
+    <text x="265" y="58" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065F46">Hàm doan_so()</text>
+    <text x="265" y="78" text-anchor="middle" font-size="8.5" fill="#334155">• Đọc &amp; kiểm tra Entry</text>
+    <text x="265" y="94" text-anchor="middle" font-size="8.5" fill="#334155">• Đếm số đúng &amp; vị trí</text>
+    <text x="265" y="110" text-anchor="middle" font-size="8.5" fill="#334155">• Nối lịch sử, xóa ô nhập</text>
+    <text x="265" y="126" text-anchor="middle" font-size="8.5" fill="#334155">• Đổi màu xanh/đỏ</text>
+    <text x="265" y="150" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0F766E">→ Xem Phần 4, 5, 6</text>
+
+    <rect x="360" y="12" width="158" height="152" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+    <rect x="360" y="12" width="158" height="28" rx="6" fill="#D97706"/>
+    <text x="439" y="30" text-anchor="middle" font-size="10" font-weight="bold" fill="white">Khối 3 (Dòng 35–42)</text>
+    <text x="439" y="58" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400E">Hàm choi_lai()</text>
+    <text x="439" y="78" text-anchor="middle" font-size="8.5" fill="#334155">• Sinh lại bi_mat mới</text>
+    <text x="439" y="94" text-anchor="middle" font-size="8.5" fill="#334155">• Đưa so_lan về 0</text>
+    <text x="439" y="110" text-anchor="middle" font-size="8.5" fill="#334155">• Xóa trắng ô &amp; lịch sử</text>
+    <text x="439" y="126" text-anchor="middle" font-size="8.5" fill="#334155">• Hiện thông báo đen</text>
+    <text x="439" y="150" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#D97706">→ Xem Phần 6</text>
+
+    <rect x="532" y="12" width="158" height="152" rx="8" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.8"/>
+    <rect x="532" y="12" width="158" height="28" rx="6" fill="#DB2777"/>
+    <text x="611" y="30" text-anchor="middle" font-size="10" font-weight="bold" fill="white">Khối 4 (Dòng 44–63)</text>
+    <text x="611" y="58" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9D174D">Dựng giao diện GUI</text>
+    <text x="611" y="78" text-anchor="middle" font-size="8.5" fill="#334155">• Tạo cửa sổ 360x450</text>
+    <text x="611" y="94" text-anchor="middle" font-size="8.5" fill="#334155">• Gắn 4 Label, 1 Entry</text>
+    <text x="611" y="110" text-anchor="middle" font-size="8.5" fill="#334155">• Gắn 2 Button + command</text>
+    <text x="611" y="126" text-anchor="middle" font-size="8.5" fill="#334155">• Gọi cua_so.mainloop()</text>
+    <text x="611" y="150" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#DB2777">→ Xem Phần 3</text>
+  </svg>
+  <div class="figcaption"><b>Hình 1.3:</b> Bản đồ phân vùng 4 khối chức năng chính trong 63 dòng mã nguồn <code>timsobimat.py</code>.</div>
+</div>
+
+<h2 class="sub-title">1.4. Danh mục 7 thành phần giao diện có mặt trên cửa sổ</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 10%;">STT</th>
+      <th style="width: 24%;">Tên biến / Widget</th>
+      <th style="width: 20%;">Lớp Tkinter</th>
+      <th style="width: 46%;">Chức năng trực quan trên màn hình</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>(Ẩn danh)</td><td><code>tk.Label</code></td><td>Hiển thị tiêu đề lớn <strong>“TRÒ CHƠI ĐOÁN SỐ BÍ MẬT”</strong>.</td></tr>
+    <tr><td>2</td><td>(Ẩn danh)</td><td><code>tk.Label</code></td><td>Hiển thị dòng nhắc nhập 4 chữ số khác nhau (ví dụ: 1234).</td></tr>
+    <tr><td>3</td><td><code>o_nhap</code></td><td><code>tk.Entry</code></td><td>Ô nhập liệu chính giữa, phông lớn <code>Arial 14</code>.</td></tr>
+    <tr><td>4</td><td>(Ẩn danh)</td><td><code>tk.Button</code></td><td>Nút <strong>“Kiểm tra”</strong> kích hoạt hàm <code>doan_so</code>.</td></tr>
+    <tr><td>5</td><td>(Ẩn danh)</td><td><code>tk.Button</code></td><td>Nút <strong>“Chơi lại”</strong> kích hoạt hàm <code>choi_lai</code>.</td></tr>
+    <tr><td>6</td><td><code>nhan_ket_qua</code></td><td><code>tk.Label</code></td><td>Nhãn thông báo trạng thái đổi màu (đỏ / xanh dương / xanh lá / đen).</td></tr>
+    <tr><td>7</td><td><code>nhan_lich_su</code></td><td><code>tk.Label</code></td><td>Vùng liệt kê nhật ký tất cả các lượt đã đoán, căn lề trái.</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== PHẦN 2 ==================== -->
+<div class="page-break"></div>
+<h1 class="sec-title">Phần 2. Khởi tạo thư viện &amp; Biến trạng thái <span class="badge-line">Dòng 1 – 6</span></h1>
+
+<p>
+  Phần đầu tệp <code>timsobimat.py</code> chỉ gồm 6 dòng lệnh ngắn gọn nhằm nạp 2 thư viện chuẩn của Python và thiết lập 3 biến trạng thái toàn cục phục vụ suốt phiên chơi.
+</p>
+
+<pre><span class="kw">import</span> random
+<span class="kw">import</span> tkinter <span class="kw">as</span> tk
+
+bi_mat = <span class="str">""</span>.join(random.sample(<span class="str">"0123456789"</span>, <span class="num">4</span>))
+so_lan = <span class="num">0</span>
+lich_su = <span class="str">""</span></pre>
+
+<h2 class="sub-title">2.1. Minh họa cơ chế sinh số bí mật bằng <code>random.sample()</code></h2>
+<p>
+  Thay vì dùng <code>random.randint(1000, 9999)</code> (có thể sinh ra chữ số trùng lặp như <code>1123</code> hoặc loại mất số bắt đầu bằng <code>0</code> như <code>0482</code>), tác giả sử dụng <code>random.sample("0123456789", 4)</code>. Hàm này bốc ngẫu nhiên đúng 4 ký tự <strong>không hoàn lại</strong> từ chuỗi 10 chữ số, bảo đảm 4 chữ số luôn khác nhau đôi một, sau đó dùng <code>"".join(...)</code> ghép thành chuỗi 4 ký tự.
+</p>
+
+<div class="figure">
+  <svg viewBox="0 0 680 140" width="95%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <defs>
+      <marker id="ar2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L7,3 z" fill="#0F766E"/>
+      </marker>
+    </defs>
+    <text x="15" y="22" font-size="10" font-weight="bold" fill="#1E3A8A">Tập nguồn "0123456789":</text>
+    <!-- 10 digit boxes -->
+    <g font-size="11" font-weight="bold" text-anchor="middle">
+      <rect x="15" y="32" width="26" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8"/><text x="28" y="50" fill="#475569">0</text>
+      <rect x="45" y="32" width="26" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="58" y="50" fill="#1E3A8A">1</text>
+      <rect x="75" y="32" width="26" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8"/><text x="88" y="50" fill="#475569">2</text>
+      <rect x="105" y="32" width="26" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="118" y="50" fill="#1E3A8A">3</text>
+      <rect x="135" y="32" width="26" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8"/><text x="148" y="50" fill="#475569">4</text>
+      <rect x="165" y="32" width="26" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8"/><text x="178" y="50" fill="#475569">5</text>
+      <rect x="195" y="32" width="26" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8"/><text x="208" y="50" fill="#475569">6</text>
+      <rect x="225" y="32" width="26" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="238" y="50" fill="#1E3A8A">7</text>
+      <rect x="255" y="32" width="26" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8"/><text x="268" y="50" fill="#475569">8</text>
+      <rect x="285" y="32" width="26" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="298" y="50" fill="#1E3A8A">9</text>
+    </g>
+
+    <line x1="322" y1="46" x2="358" y2="46" stroke="#0F766E" stroke-width="2" marker-end="url(#ar2)"/>
+    <text x="340" y="36" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0F766E">sample(..., 4)</text>
+
+    <rect x="364" y="24" width="145" height="44" rx="6" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="436" y="42" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065F46">Danh sách 4 ký tự</text>
+    <text x="436" y="58" text-anchor="middle" font-size="10.5" font-family="Consolas" fill="#166534">['1', '7', '9', '3']</text>
+
+    <line x1="509" y1="46" x2="543" y2="46" stroke="#0F766E" stroke-width="2" marker-end="url(#ar2)"/>
+    <text x="526" y="36" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0F766E">join</text>
+
+    <rect x="548" y="24" width="118" height="44" rx="6" fill="#1E3A8A"/>
+    <text x="607" y="42" text-anchor="middle" font-size="9" fill="#93C5FD">bi_mat (str)</text>
+    <text x="607" y="59" text-anchor="middle" font-size="13" font-weight="bold" font-family="Consolas" fill="#FFFFFF">"1793"</text>
+
+    <rect x="15" y="84" width="651" height="44" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="28" y="103" font-size="9.5" font-weight="bold" fill="#0F172A">Vai trò 3 biến trạng thái toàn cục:</text>
+    <text x="28" y="119" font-size="9.2" fill="#334155">• bi_mat: Chuỗi 4 chữ số bí mật cần tìm   • so_lan: Bộ đếm số lượt đã đoán hợp lệ   • lich_su: Chuỗi lưu nhật ký các lượt chơi</text>
+  </svg>
+  <div class="figcaption"><b>Hình 2.1:</b> Minh họa cơ chế tạo chuỗi <code>bi_mat</code> không trùng chữ số bằng <code>random.sample</code> và 3 biến toàn cục.</div>
+</div>
+
+<div class="callout callout-info">
+  <strong>Vì sao dùng bí danh <code>import tkinter as tk</code>?</strong>
+  Đặt tên viết tắt <code>tk</code> giúp gọi các lớp widget ngắn gọn hơn (<code>tk.Tk()</code>, <code>tk.Label(...)</code>, <code>tk.Entry(...)</code>, <code>tk.END</code>) mà không làm trùng tên biến trong chương trình như cách viết <code>from tkinter import *</code>.
+</div>
+
+<h2 class="sub-title">2.2. Vòng đời của 3 biến toàn cục trong suốt phiên chơi</h2>
+<p>
+  Biểu đồ dưới đây minh họa sự thay đổi đồng thời của <code>bi_mat</code>, <code>so_lan</code> và <code>lich_su</code> qua các mốc tương tác: từ lúc mở ứng dụng, qua các lượt đoán đúng/sai, cho đến khi bấm <strong>“Chơi lại”</strong>.
+</p>
+
+<div class="figure">
+  <svg viewBox="0 0 700 165" width="96%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <defs>
+      <marker id="ar2b" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L7,3 z" fill="#475569"/>
+      </marker>
+    </defs>
+    <!-- 4 state cards -->
+    <rect x="8" y="14" width="154" height="136" rx="6" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+    <rect x="8" y="14" width="154" height="24" rx="5" fill="#334155"/>
+    <text x="85" y="30" text-anchor="middle" font-size="9.5" font-weight="bold" fill="white">Mốc 1: Khởi tạo</text>
+    <text x="18" y="56" font-size="9" font-family="Consolas" fill="#1E3A8A">bi_mat = "1793"</text>
+    <text x="18" y="76" font-size="9" font-family="Consolas" fill="#0F766E">so_lan = 0</text>
+    <text x="18" y="96" font-size="9" font-family="Consolas" fill="#475569">lich_su = ""</text>
+    <text x="18" y="128" font-size="8.2" fill="#64748B">Cửa sổ sẵn sàng</text>
+
+    <line x1="162" y1="80" x2="180" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#ar2b)"/>
+
+    <rect x="184" y="14" width="154" height="136" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <rect x="184" y="14" width="154" height="24" rx="5" fill="#DC2626"/>
+    <text x="261" y="30" text-anchor="middle" font-size="9.5" font-weight="bold" fill="white">Mốc 2: Nhập sai ("1123")</text>
+    <text x="194" y="56" font-size="9" font-family="Consolas" fill="#1E3A8A">bi_mat = "1793"</text>
+    <text x="194" y="76" font-size="9" font-family="Consolas" fill="#991B1B">so_lan = 0 (giữ nguyên)</text>
+    <text x="194" y="96" font-size="9" font-family="Consolas" fill="#991B1B">lich_su = "" (không đổi)</text>
+    <text x="194" y="128" font-size="8.2" fill="#991B1B">Bị return sớm ở dòng 14</text>
+
+    <line x1="338" y1="80" x2="356" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#ar2b)"/>
+
+    <rect x="360" y="14" width="158" height="136" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <rect x="360" y="14" width="158" height="24" rx="5" fill="#2563EB"/>
+    <text x="439" y="30" text-anchor="middle" font-size="9.5" font-weight="bold" fill="white">Mốc 3: Đoán hợp lệ</text>
+    <text x="370" y="56" font-size="9" font-family="Consolas" fill="#1E3A8A">bi_mat = "1793"</text>
+    <text x="370" y="76" font-size="9" font-family="Consolas" fill="#1D4ED8">so_lan = 1 → 2 → 3</text>
+    <text x="370" y="96" font-size="9" font-family="Consolas" fill="#1E40AF">lich_su += "lần ..."</text>
+    <text x="370" y="128" font-size="8.2" fill="#1E40AF">Cập nhật nhãn &amp; xóa Entry</text>
+
+    <line x1="518" y1="80" x2="536" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#ar2b)"/>
+
+    <rect x="540" y="14" width="152" height="136" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <rect x="540" y="14" width="152" height="24" rx="5" fill="#D97706"/>
+    <text x="616" y="30" text-anchor="middle" font-size="9.5" font-weight="bold" fill="white">Mốc 4: Bấm "Chơi lại"</text>
+    <text x="550" y="56" font-size="9" font-family="Consolas" fill="#92400E">bi_mat = "8402" (mới)</text>
+    <text x="550" y="76" font-size="9" font-family="Consolas" fill="#92400E">so_lan = 0 (đặt lại)</text>
+    <text x="550" y="96" font-size="9" font-family="Consolas" fill="#92400E">lich_su = "" (xóa sạch)</text>
+    <text x="550" y="128" font-size="8.2" fill="#92400E">Bắt đầu ván mới hoàn toàn</text>
+  </svg>
+  <div class="figcaption"><b>Hình 2.2:</b> Theo dõi trực quan giá trị 3 biến toàn cục qua 4 mốc hoạt động của <code>timsobimat.py</code>.</div>
+</div>
+
+<!-- ==================== PHẦN 3 ==================== -->
+<h1 class="sec-title">Phần 3. Xây dựng giao diện GUI từng bước <span class="badge-line">Dòng 44 – 63</span></h1>
+<p>
+  Thay vì nhìn toàn bộ 20 dòng code dựng giao diện cùng lúc, phần này tách nhỏ thành <strong>5 bước lắp ghép trực quan</strong> kèm ảnh chụp cửa sổ Windows thật sau mỗi đoạn code được thêm vào.
+</p>
+
+<h2 class="sub-title">Bước 3.1. Tạo cửa sổ chính <code>cua_so</code> (Dòng 44–46)</h2>
+<div class="split-code-img">
+  <div>
+    <pre><span class="cmt"># Khởi tạo cửa sổ gốc và kích thước</span>
+cua_so = tk.Tk()
+cua_so.title(<span class="str">"Đoán số bí mật"</span>)
+cua_so.geometry(<span class="str">"360x450"</span>)</pre>
+    <p>
+      Hàm <code>tk.Tk()</code> tạo khung cửa sổ cấp cao nhất của hệ điều hành. Phương thức <code>title(...)</code> gán tên hiển thị trên thanh tiêu đề, còn <code>geometry("360x450")</code> quy định chiều rộng 360px và chiều cao 450px. Lúc này cửa sổ hoàn toàn trống vì chưa có widget nào được gắn vào.
+    </p>
+  </div>
+  <div class="figure">
+    <img src="images/step1_empty_window.png" alt="Bước 1 Cửa sổ trống" style="max-width: 245px;">
+    <div class="figcaption"><b>Hình 3.1:</b> Cửa sổ trống ngay sau dòng 44–46 (thu nhỏ chiều cao minh họa).</div>
+  </div>
+</div>
+
+<div class="figure">
+  <svg viewBox="0 0 680 120" width="95%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <rect x="30" y="22" width="190" height="84" rx="5" fill="#F1F5F9" stroke="#334155" stroke-width="1.8"/>
+    <rect x="30" y="22" width="190" height="18" rx="3" fill="#CBD5E1" stroke="#334155"/>
+    <text x="42" y="34" font-size="8.5" font-weight="bold" fill="#0F172A">Đoán số bí mật</text>
+    <text x="125" y="14" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563EB">← Chiều rộng: 360 px →</text>
+    <text x="232" y="68" font-size="9.5" font-weight="bold" fill="#0F766E">↕ Cao: 450 px</text>
+
+    <rect x="355" y="18" width="305" height="90" rx="6" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="370" y="38" font-size="10" font-weight="bold" fill="#1E3A8A">Ý nghĩa chuỗi tham số geometry("360x450"):</text>
+    <text x="370" y="58" font-size="9.2" fill="#334155">• Số trước chữ "x" (360): Bề rộng vùng hiển thị (width)</text>
+    <text x="370" y="76" font-size="9.2" fill="#334155">• Số sau chữ "x" (450): Chiều cao đủ chứa ~12 dòng lịch sử</text>
+    <text x="370" y="94" font-size="9.2" fill="#334155">• Có thể thêm +X+Y (vd "360x450+200+100") để đặt vị trí</text>
+  </svg>
+  <div class="figcaption"><b>Hình 3.1b:</b> Minh họa tham số kích thước cửa sổ <code>geometry("360x450")</code> trong hệ tọa độ màn hình.</div>
+</div>
+
+<div class="figure">
+  <img src="images/pack_pady_compare.png" alt="So sánh dùng pady và không dùng pady" style="max-width: 390px;">
+  <div class="figcaption"><b>Hình 3.2:</b> So sánh trực quan bố cục <code>pack()</code> khi không có khoảng đệm (trái) và khi có <code>pady=10</code>, <code>pady=5</code> như trong <code>timsobimat.py</code> (phải).</div>
+</div>
+
+<div class="page-break"></div>
+<h2 class="sub-title">Bước 3.2. Gắn hai nhãn tiêu đề và hướng dẫn (Dòng 48–49)</h2>
+<div class="split-code-img">
+  <div>
+    <pre><span class="cmt"># Nhãn tiêu đề đậm &amp; nhãn hướng dẫn</span>
+tk.Label(
+    cua_so, text=<span class="str">"TRÒ CHƠI ĐOÁN SỐ BÍ MẬT"</span>,
+    font=(<span class="str">"Arial"</span>, <span class="num">12</span>, <span class="str">"bold"</span>)
+).pack(pady=<span class="num">10</span>)
+
+tk.Label(
+    cua_so,
+    text=<span class="str">"Nhập 4 chữ số khác nhau (ví dụ: 1234):"</span>
+).pack()</pre>
+    <p>
+      Hai đối tượng <code>tk.Label</code> không cần gán vào biến vì nội dung của chúng giữ nguyên cố định suốt thời gian chơi. Nhãn đầu dùng phông chữ <code>Arial</code> cỡ 12 in đậm (<code>"bold"</code>) kèm khoảng đệm trên/dưới <code>pady=10</code> để tách khỏi mép cửa sổ.
+    </p>
+  </div>
+  <div class="figure">
+    <img src="images/step2_labels.png" alt="Bước 2 Thêm 2 Label" style="max-width: 245px;">
+    <div class="figcaption"><b>Hình 3.3:</b> Giao diện sau khi gắn 2 widget <code>Label</code> đầu tiên bằng <code>pack()</code>.</div>
+  </div>
+</div>
+
+<h2 class="sub-title">Bước 3.3. Tạo ô nhập liệu <code>o_nhap</code> (Dòng 51–52)</h2>
+<div class="split-code-img">
+  <div>
+    <pre><span class="cmt"># Ô nhập số cỡ chữ lớn, căn giữa</span>
+o_nhap = tk.Entry(
+    cua_so, font=(<span class="str">"Arial"</span>, <span class="num">14</span>),
+    justify=<span class="str">"center"</span>, width=<span class="num">10</span>
+)
+o_nhap.pack(pady=<span class="num">5</span>)</pre>
+    <p>
+      Khác với 2 nhãn trên, <code>o_nhap</code> <strong>bắt buộc phải gán vào biến</strong> và tách riêng lệnh <code>.pack()</code> sang dòng dưới để sau này hàm <code>doan_so()</code> đọc được giá trị qua <code>o_nhap.get()</code>. Thuộc tính <code>justify="center"</code> giúp 4 chữ số nằm ngay chính giữa ô nhập thay vì dính sát lề trái.
+    </p>
+  </div>
+  <div class="figure">
+    <img src="images/step3_entry.png" alt="Bước 3 Thêm Entry" style="max-width: 245px;">
+    <div class="figcaption"><b>Hình 3.4:</b> Ô nhập liệu <code>Entry</code> hiển thị số <code>1590</code> cỡ chữ 14 căn giữa.</div>
+  </div>
+</div>
+
+<div class="figure">
+  <img src="images/entry_compare.png" alt="So sánh Entry mặc định và Entry tùy chỉnh" style="max-width: 350px;">
+  <div class="figcaption"><b>Hình 3.5:</b> So sánh trực quan giữa <code>Entry</code> mặc định (trên) và <code>Entry</code> cấu hình <code>font=("Arial", 14), justify="center"</code> trong <code>timsobimat.py</code> (dưới).</div>
+</div>
+
+<div class="page-break"></div>
+<h2 class="sub-title">Bước 3.4. Thêm hai nút bấm điều khiển <code>Button</code> (Dòng 54–55)</h2>
+<div class="split-code-img">
+  <div>
+    <pre><span class="cmt"># Hai nút bấm gắn sự kiện command</span>
+tk.Button(
+    cua_so, text=<span class="str">"Kiểm tra"</span>,
+    width=<span class="num">12</span>, command=doan_so
+).pack(pady=<span class="num">5</span>)
+
+tk.Button(
+    cua_so, text=<span class="str">"Chơi lại"</span>,
+    width=<span class="num">12</span>, command=choi_lai
+).pack(pady=<span class="num">5</span>)</pre>
+    <p>
+      Cả hai nút cùng đặt <code>width=12</code> để bề rộng bằng nhau nhìn cân đối, bất kể độ dài chữ tiếng Việt bên trong khác nhau. Tham số <code>command=doan_so</code> và <code>command=choi_lai</code> truyền trực tiếp tên hàm (không có ngoặc <code>()</code>) để Tkinter chỉ gọi hàm khi người dùng nhấp chuột.
+    </p>
+  </div>
+  <div class="figure">
+    <img src="images/step4_buttons.png" alt="Bước 4 Thêm 2 Button" style="max-width: 245px;">
+    <div class="figcaption"><b>Hình 3.6:</b> Hai nút bấm <em>“Kiểm tra”</em> và <em>“Chơi lại”</em> có bề rộng đều nhau.</div>
+  </div>
+</div>
+
+<h2 class="sub-title">Bước 3.5. Thêm hai nhãn kết quả, lịch sử &amp; kích hoạt <code>mainloop()</code> (Dòng 57–63)</h2>
+<div class="split-code-img">
+  <div>
+    <pre><span class="cmt"># Hai nhãn rỗng ban đầu sẽ cập nhật động</span>
+nhan_ket_qua = tk.Label(
+    cua_so, text=<span class="str">""</span>, font=(<span class="str">"Arial"</span>, <span class="num">10</span>, <span class="str">"bold"</span>)
+)
+nhan_ket_qua.pack(pady=<span class="num">8</span>)
+
+nhan_lich_su = tk.Label(
+    cua_so, text=<span class="str">""</span>, justify=<span class="str">"left"</span>
+)
+nhan_lich_su.pack(pady=<span class="num">5</span>)
+
+cua_so.mainloop()</pre>
+    <p>
+      Ban đầu hai nhãn này có <code>text=""</code> nên vùng phía dưới hoàn toàn trống. Khi người chơi bắt đầu đoán, hàm <code>doan_so()</code> sẽ gọi <code>.config(...)</code> để đổ nội dung vào hai nhãn này. Dòng cuối <code>cua_so.mainloop()</code> giữ cửa sổ chạy liên tục.
+    </p>
+  </div>
+  <div class="figure">
+    <img src="images/step5_full_start.png" alt="Bước 5 Giao diện hoàn chỉnh ban đầu" style="max-width: 230px;">
+    <div class="figcaption"><b>Hình 3.7:</b> Cửa sổ hoàn chỉnh <code>360x450</code> khi vừa khởi động ứng dụng.</div>
+  </div>
+</div>
+
+<div class="figure">
+  <svg viewBox="0 0 700 132" width="96%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <rect x="270" y="6" width="160" height="30" rx="5" fill="#1E3A8A"/>
+    <text x="350" y="25" text-anchor="middle" font-size="10.5" font-weight="bold" fill="white">cua_so = tk.Tk()</text>
+
+    <line x1="350" y1="36" x2="350" y2="56" stroke="#64748B" stroke-width="1.5"/>
+    <line x1="55" y1="56" x2="645" y2="56" stroke="#64748B" stroke-width="1.5"/>
+
+    <g font-size="8.5" text-anchor="middle">
+      <line x1="55" y1="56" x2="55" y2="70" stroke="#64748B"/>
+      <rect x="10" y="70" width="90" height="50" rx="4" fill="#DBEAFE" stroke="#2563EB"/>
+      <text x="55" y="88" font-weight="bold" fill="#1E3A8A">Label 1</text>
+      <text x="55" y="102" fill="#334155">Tiêu đề</text>
+      <text x="55" y="114" fill="#64748B">pady=10</text>
+
+      <line x1="153" y1="56" x2="153" y2="70" stroke="#64748B"/>
+      <rect x="108" y="70" width="90" height="50" rx="4" fill="#DBEAFE" stroke="#2563EB"/>
+      <text x="153" y="88" font-weight="bold" fill="#1E3A8A">Label 2</text>
+      <text x="153" y="102" fill="#334155">Hướng dẫn</text>
+      <text x="153" y="114" fill="#64748B">pady=0</text>
+
+      <line x1="251" y1="56" x2="251" y2="70" stroke="#64748B"/>
+      <rect x="206" y="70" width="90" height="50" rx="4" fill="#FEF3C7" stroke="#D97706"/>
+      <text x="251" y="88" font-weight="bold" fill="#92400E">Entry</text>
+      <text x="251" y="102" fill="#334155">o_nhap</text>
+      <text x="251" y="114" fill="#64748B">pady=5</text>
+
+      <line x1="349" y1="56" x2="349" y2="70" stroke="#64748B"/>
+      <rect x="304" y="70" width="90" height="50" rx="4" fill="#DCFCE7" stroke="#16A34A"/>
+      <text x="349" y="88" font-weight="bold" fill="#166534">Button 1</text>
+      <text x="349" y="102" fill="#334155">Kiểm tra</text>
+      <text x="349" y="114" fill="#64748B">pady=5</text>
+
+      <line x1="447" y1="56" x2="447" y2="70" stroke="#64748B"/>
+      <rect x="402" y="70" width="90" height="50" rx="4" fill="#DCFCE7" stroke="#16A34A"/>
+      <text x="447" y="88" font-weight="bold" fill="#166534">Button 2</text>
+      <text x="447" y="102" fill="#334155">Chơi lại</text>
+      <text x="447" y="114" fill="#64748B">pady=5</text>
+
+      <line x1="545" y1="56" x2="545" y2="70" stroke="#64748B"/>
+      <rect x="500" y="70" width="90" height="50" rx="4" fill="#FCE7F3" stroke="#DB2777"/>
+      <text x="545" y="88" font-weight="bold" fill="#9D174D">Label 3</text>
+      <text x="545" y="102" fill="#334155">nhan_ket_qua</text>
+      <text x="545" y="114" fill="#64748B">pady=8</text>
+
+      <line x1="643" y1="56" x2="643" y2="70" stroke="#64748B"/>
+      <rect x="598" y="70" width="90" height="50" rx="4" fill="#F1F5F9" stroke="#475569"/>
+      <text x="643" y="88" font-weight="bold" fill="#0F172A">Label 4</text>
+      <text x="643" y="102" fill="#334155">nhan_lich_su</text>
+      <text x="643" y="114" fill="#64748B">pady=5</text>
+    </g>
+  </svg>
+  <div class="figcaption"><b>Hình 3.8:</b> Cây phân cấp và thứ tự xếp dọc 7 widget con bên trong cửa sổ chính <code>cua_so</code>.</div>
+</div>
+
+<!-- ==================== PHẦN 4 ==================== -->
+<h1 class="sec-title">Phần 4. Đọc ô nhập &amp; Kiểm tra hợp lệ đầu vào <span class="badge-line">Dòng 8 – 14</span></h1>
+
+<p>
+  Khi người dùng nhấn nút <strong>“Kiểm tra”</strong>, hàm <code>doan_so()</code> lập tức đọc chuỗi từ ô <code>o_nhap</code>, cắt bỏ khoảng trắng thừa hai đầu bằng <code>.strip()</code> rồi kiểm tra đồng thời 3 điều kiện ràng buộc trước khi cho phép tính điểm.
+</p>
+
+<pre><span class="kw">def</span> <span class="fn">doan_so</span>():
+    <span class="kw">global</span> so_lan, lich_su
+    nhap = o_nhap.get().strip()
+
+    <span class="kw">if</span> len(nhap) != <span class="num">4</span> <span class="kw">or not</span> nhap.isdigit() <span class="kw">or</span> len(set(nhap)) != <span class="num">4</span>:
+        nhan_ket_qua.config(text=<span class="str">"Vui lòng nhập số có 4 chữ số khác nhau!"</span>, fg=<span class="str">"red"</span>)
+        <span class="kw">return</span></pre>
+
+<div class="figure">
+  <svg viewBox="0 0 700 135" width="96%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <defs>
+      <marker id="ar3" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L7,3 z" fill="#334155"/>
+      </marker>
+    </defs>
+    <rect x="8" y="34" width="118" height="52" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="67" y="55" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1E3A8A">Đọc o_nhap</text>
+    <text x="67" y="72" text-anchor="middle" font-size="8.5" font-family="Consolas" fill="#334155">.get().strip()</text>
+
+    <line x1="126" y1="60" x2="152" y2="60" stroke="#334155" stroke-width="1.5" marker-end="url(#ar3)"/>
+
+    <rect x="155" y="34" width="118" height="52" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <text x="214" y="55" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400E">1. Đủ 4 ký tự?</text>
+    <text x="214" y="72" text-anchor="middle" font-size="8.5" font-family="Consolas" fill="#78350F">len(nhap) == 4</text>
+
+    <line x1="273" y1="60" x2="299" y2="60" stroke="#334155" stroke-width="1.5" marker-end="url(#ar3)"/>
+
+    <rect x="302" y="34" width="122" height="52" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <text x="363" y="55" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400E">2. Toàn chữ số?</text>
+    <text x="363" y="72" text-anchor="middle" font-size="8.5" font-family="Consolas" fill="#78350F">nhap.isdigit()</text>
+
+    <line x1="424" y1="60" x2="450" y2="60" stroke="#334155" stroke-width="1.5" marker-end="url(#ar3)"/>
+
+    <rect x="453" y="34" width="125" height="52" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <text x="515" y="55" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400E">3. Không trùng?</text>
+    <text x="515" y="72" text-anchor="middle" font-size="8.5" font-family="Consolas" fill="#78350F">len(set(nhap))==4</text>
+
+    <line x1="578" y1="60" x2="604" y2="60" stroke="#16A34A" stroke-width="1.6" marker-end="url(#ar3)"/>
+
+    <rect x="607" y="34" width="84" height="52" rx="6" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="649" y="56" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">Hợp lệ!</text>
+    <text x="649" y="72" text-anchor="middle" font-size="8.5" fill="#15803D">Tính điểm</text>
+
+    <!-- Fail lines -->
+    <line x1="214" y1="86" x2="214" y2="104" stroke="#DC2626" stroke-width="1.4"/>
+    <line x1="363" y1="86" x2="363" y2="104" stroke="#DC2626" stroke-width="1.4"/>
+    <line x1="515" y1="86" x2="515" y2="104" stroke="#DC2626" stroke-width="1.4"/>
+    <line x1="214" y1="104" x2="515" y2="104" stroke="#DC2626" stroke-width="1.4"/>
+    <rect x="200" y="106" width="328" height="24" rx="4" fill="#FEF2F2" stroke="#DC2626"/>
+    <text x="364" y="122" text-anchor="middle" font-size="9" font-weight="bold" fill="#991B1B">Nếu vi phạm bất kỳ nhánh nào → Báo lỗi màu đỏ (fg="red") &amp; return</text>
+  </svg>
+  <div class="figcaption"><b>Hình 4.1:</b> Lưu đồ 3 bước kiểm tra tính hợp lệ dữ liệu đầu vào trước khi tăng lượt chơi.</div>
+</div>
+
+<h2 class="sub-title">4.1. Ảnh chụp thực tế 3 trường hợp nhập sai bị từ chối</h2>
+<p>
+  Khi bất kỳ điều kiện nào bị vi phạm, câu lệnh <code>return</code> giúp thoát hàm ngay lập tức nên biến <code>so_lan</code> không bị tăng oan và ô nhập vẫn giữ nguyên để người chơi sửa lại.
+</p>
+
+<div class="figure">
+  <div class="grid-3">
+    <div class="subfig">
+      <img src="images/err_short.png" alt="Lỗi thiếu chữ số">
+      <div class="subfig-cap">(a) Nhập <code>"12"</code> → sai độ dài (<code>len != 4</code>)</div>
+    </div>
+    <div class="subfig">
+      <img src="images/err_nondigit.png" alt="Lỗi chứa chữ cái">
+      <div class="subfig-cap">(b) Nhập <code>"12a4"</code> → chứa chữ cái (<code>not isdigit</code>)</div>
+    </div>
+    <div class="subfig">
+      <img src="images/err_duplicate.png" alt="Lỗi trùng chữ số">
+      <div class="subfig-cap">(c) Nhập <code>"1123"</code> → trùng số <code>1</code> (<code>len(set)=3</code>)</div>
+    </div>
+  </div>
+  <div class="figcaption"><b>Hình 4.2:</b> Kết quả thực tế khi thử nghiệm 3 tình huống dữ liệu không hợp lệ trên giao diện <code>timsobimat.py</code>.</div>
+</div>
+
+<div class="split-code-img">
+  <div>
+    <h2 class="sub-title" style="margin-top: 0;">4.2. Tác dụng của <code>.strip()</code> với khoảng trắng thừa</h2>
+    <p>
+      Nếu người chơi vô tình gõ thêm dấu cách ở đầu hoặc cuối (ví dụ <code>" 1590 "</code>), độ dài chuỗi gốc là 6 nhưng nhờ có <code>o_nhap.get().strip()</code>, hai dấu cách bị cắt bỏ chỉ còn đúng <code>"1590"</code> nên lượt đoán vẫn được chấp nhận bình thường.
+    </p>
+    <div class="callout callout-tip">
+      <strong>Lưu ý dùng <code>set(nhap)</code>:</strong>
+      Kiểu tập hợp <code>set</code> tự động loại bỏ phần tử trùng nhau: <code>set("1123")</code> chỉ còn <code>{'1','2','3'}</code> (độ dài 3 ≠ 4), giúp phát hiện trùng lặp chỉ bằng 1 biểu thức ngắn.
+    </div>
+  </div>
+  <div class="figure">
+    <img src="images/valid_strip.png" alt="Khoảng trắng thừa vẫn hợp lệ" style="max-width: 225px;">
+    <div class="figcaption"><b>Hình 4.3:</b> Nhập <code>" 1590 "</code> vẫn hợp lệ sau khi qua <code>.strip()</code>.</div>
+  </div>
+</div>
+
+<div class="figure">
+  <svg viewBox="0 0 680 112" width="95%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <text x="15" y="25" font-size="9.8" font-weight="bold" fill="#991B1B">Trường hợp trùng ("1123"):</text>
+    <rect x="200" y="10" width="90" height="26" rx="4" fill="#FEF2F2" stroke="#DC2626"/><text x="245" y="27" text-anchor="middle" font-size="10" font-family="Consolas" fill="#991B1B">"1123"</text>
+    <text x="315" y="27" text-anchor="middle" font-size="11" fill="#475569">→ set() →</text>
+    <rect x="350" y="10" width="120" height="26" rx="4" fill="#FFFBEB" stroke="#D97706"/><text x="410" y="27" text-anchor="middle" font-size="10" font-family="Consolas" fill="#92400E">{'1', '2', '3'}</text>
+    <text x="565" y="27" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#DC2626">len = 3 ≠ 4 (Báo lỗi)</text>
+
+    <text x="15" y="75" font-size="9.8" font-weight="bold" fill="#166534">Trường hợp hợp lệ ("1590"):</text>
+    <rect x="200" y="60" width="90" height="26" rx="4" fill="#ECFDF5" stroke="#16A34A"/><text x="245" y="77" text-anchor="middle" font-size="10" font-family="Consolas" fill="#166534">"1590"</text>
+    <text x="315" y="77" text-anchor="middle" font-size="11" fill="#475569">→ set() →</text>
+    <rect x="350" y="60" width="145" height="26" rx="4" fill="#ECFDF5" stroke="#16A34A"/><text x="422" y="77" text-anchor="middle" font-size="10" font-family="Consolas" fill="#166534">{'1', '5', '9', '0'}</text>
+    <text x="580" y="77" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">len = 4 == 4 (Hợp lệ)</text>
+  </svg>
+  <div class="figcaption"><b>Hình 4.4:</b> Minh họa cơ chế loại bỏ ký tự trùng của hàm <code>set(nhap)</code> để kiểm tra 4 chữ số khác nhau.</div>
+</div>
+
+<h2 class="sub-title">4.3. Bảng kiểm thử đầu vào &amp; Trường hợp bỏ trống ô nhập</h2>
+<div class="split-code-img">
+  <div>
+    <p>
+      Nếu người chơi chưa nhập gì mà đã bấm <strong>“Kiểm tra”</strong>, biến <code>nhap</code> là chuỗi rỗng <code>""</code> có độ dài bằng 0 (vi phạm <code>len(nhap) != 4</code>) nên chương trình vẫn chặn an toàn bằng thông báo đỏ (Hình 4.5).
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Đầu vào</th>
+          <th>Điều kiện chặn</th>
+          <th>Kết quả</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>""</code> (rỗng)</td><td><code>len != 4</code></td><td>Báo lỗi đỏ</td></tr>
+        <tr><td><code>"12"</code> / <code>"12345"</code></td><td><code>len != 4</code></td><td>Báo lỗi đỏ</td></tr>
+        <tr><td><code>"12a4"</code></td><td><code>not isdigit()</code></td><td>Báo lỗi đỏ</td></tr>
+        <tr><td><code>"1123"</code></td><td><code>len(set) != 4</code></td><td>Báo lỗi đỏ</td></tr>
+        <tr><td><code>" 1590 "</code></td><td>Qua <code>.strip()</code></td><td>Chấp nhận</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="figure">
+    <img src="images/err_empty.png" alt="Lỗi để trống ô nhập" style="max-width: 225px;">
+    <div class="figcaption"><b>Hình 4.5:</b> Bấm “Kiểm tra” khi ô <code>o_nhap</code> đang để trống.</div>
+  </div>
+</div>
+
+<!-- ==================== PHẦN 5 ==================== -->
+<div class="page-break"></div>
+<h1 class="sec-title">Phần 5. Thuật toán đếm số đúng &amp; Cập nhật lịch sử <span class="badge-line">Dòng 16 – 28</span></h1>
+
+<p>
+  Sau khi dữ liệu đã hợp lệ, hàm <code>doan_so()</code> tăng bộ đếm lượt chơi, duyệt từng vị trí <code>i</code> từ 0 đến 3 để tính hai chỉ số gợi ý, rồi nối thêm một dòng mới vào lịch sử và xóa sạch ô nhập cho lượt tiếp theo.
+</p>
+
+<pre>    so_lan += <span class="num">1</span>
+    so_dung = <span class="num">0</span>
+    dung_vi_tri = <span class="num">0</span>
+    <span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">4</span>):
+        <span class="kw">if</span> nhap[i] <span class="kw">in</span> bi_mat:
+            so_dung += <span class="num">1</span>
+        <span class="kw">if</span> nhap[i] == bi_mat[i]:
+            dung_vi_tri += <span class="num">1</span>
+
+    lich_su += <span class="str">f"lần {so_lan}: {nhap} - {so_dung} số đúng, {dung_vi_tri} số đúng vị trí\n"</span>
+    nhan_lich_su.config(text=lich_su)
+    o_nhap.delete(<span class="num">0</span>, tk.END)</pre>
+
+<h2 class="sub-title">5.1. Minh họa trực quan cách so khớp từng chữ số</h2>
+<p>
+  Giả sử số bí mật đang là <code>"1793"</code> và người chơi đoán <code>"1590"</code>. Hình dưới mô tả từng phép so sánh tại 4 chỉ số <code>i = 0, 1, 2, 3</code>:
+</p>
+
+<div class="figure">
+  <svg viewBox="0 0 680 175" width="95%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <text x="20" y="25" font-size="10" font-weight="bold" fill="#1E3A8A">Chỉ số i:</text>
+    <text x="175" y="25" text-anchor="middle" font-size="10" font-weight="bold" fill="#64748B">i = 0</text>
+    <text x="295" y="25" text-anchor="middle" font-size="10" font-weight="bold" fill="#64748B">i = 1</text>
+    <text x="415" y="25" text-anchor="middle" font-size="10" font-weight="bold" fill="#64748B">i = 2</text>
+    <text x="535" y="25" text-anchor="middle" font-size="10" font-weight="bold" fill="#64748B">i = 3</text>
+
+    <text x="20" y="56" font-size="10" font-weight="bold" fill="#0F172A">nhap (người chơi):</text>
+    <rect x="145" y="36" width="60" height="30" rx="5" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text x="175" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">1</text>
+    <rect x="265" y="36" width="60" height="30" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/><text x="295" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#991B1B">5</text>
+    <rect x="385" y="36" width="60" height="30" rx="5" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text x="415" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">9</text>
+    <rect x="505" y="36" width="60" height="30" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/><text x="535" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#991B1B">0</text>
+
+    <text x="20" y="102" font-size="10" font-weight="bold" fill="#0F172A">bi_mat (máy sinh):</text>
+    <rect x="145" y="82" width="60" height="30" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="175" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">1</text>
+    <rect x="265" y="82" width="60" height="30" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/><text x="295" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">7</text>
+    <rect x="385" y="82" width="60" height="30" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="415" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">9</text>
+    <rect x="505" y="82" width="60" height="30" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/><text x="535" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E3A8A">3</text>
+
+    <text x="175" y="128" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#166534">Có &amp; Đúng chỗ (+1/+1)</text>
+    <text x="295" y="128" text-anchor="middle" font-size="8.5" fill="#991B1B">Không có (0/0)</text>
+    <text x="415" y="128" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#166534">Có &amp; Đúng chỗ (+1/+1)</text>
+    <text x="535" y="128" text-anchor="middle" font-size="8.5" fill="#991B1B">Không có (0/0)</text>
+
+    <rect x="20" y="140" width="640" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="340" y="158" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1E3A8A">Ví dụ khác: nếu đoán "1390" so với "1793" → số 3 có mặt nhưng sai vị trí ⇒ so_dung = 3, dung_vi_tri = 2</text>
+  </svg>
+  <div class="figcaption"><b>Hình 5.1:</b> Minh họa phép đối chiếu từng chỉ số <code>i</code> để tính <code>so_dung</code> và <code>dung_vi_tri</code>.</div>
+</div>
+
+<h2 class="sub-title">5.2. Chuyển đổi giao diện Trước và Sau khi nhấn “Kiểm tra”</h2>
+<p>
+  Ngay sau khi nối dòng <code>lần 2: 1590...</code> vào <code>nhan_lich_su</code>, câu lệnh <code>o_nhap.delete(0, tk.END)</code> xóa sạch ký tự trong ô nhập từ vị trí đầu (<code>0</code>) đến cuối (<code>tk.END</code>) để người chơi gõ ngay lượt thứ 3 mà không phải xóa tay.
+</p>
+
+<div class="figure">
+  <div class="grid-2">
+    <div class="subfig">
+      <img src="images/turn_before.png" alt="Trước khi bấm Kiểm tra" style="max-width: 235px;">
+      <div class="subfig-cap">(a) Người chơi gõ <code>1590</code> chuẩn bị bấm “Kiểm tra”</div>
+    </div>
+    <div class="subfig">
+      <img src="images/turn_after.png" alt="Sau khi bấm Kiểm tra" style="max-width: 235px;">
+      <div class="subfig-cap">(b) Ô <code>o_nhap</code> đã xóa trắng, <code>nhan_lich_su</code> thêm dòng lần 2</div>
+    </div>
+  </div>
+  <div class="figcaption"><b>Hình 5.2:</b> So sánh giao diện trước và ngay sau khi thực thi đoạn mã cập nhật lịch sử và xóa ô <code>Entry</code>.</div>
+</div>
+
+<h2 class="sub-title">5.3. Lý do đặt <code>justify="left"</code> cho nhãn lịch sử</h2>
+<p>
+  Mỗi lượt đoán tạo ra một dòng có độ dài hơi khác nhau (hoặc khi số lượt lên đến 2 chữ số như <code>lần 10:</code>). Nếu để mặc định căn giữa của <code>Label</code>, các dòng sẽ bị xô lệch răng cưa; thuộc tính <code>justify="left"</code> giữ mép trái thẳng hàng tuyệt đối.
+</p>
+
+<div class="figure">
+  <img src="images/history_justify_compare.png" alt="So sánh justify center và justify left" style="max-width: 420px;">
+  <div class="figcaption"><b>Hình 5.3:</b> So sánh trực quan giữa <code>justify="center"</code> mặc định (trái) và <code>justify="left"</code> trong <code>timsobimat.py</code> (phải).</div>
+</div>
+
+<!-- ==================== PHẦN 6 ==================== -->
+<h1 class="sec-title">Phần 6. Phản hồi màu kết quả &amp; Đặt lại trò chơi <span class="badge-line">Dòng 30 – 42</span></h1>
+
+<p>
+  Hai đoạn mã cuối cùng trong phần logic giúp giao diện giao tiếp trực quan với người chơi qua <strong>mã màu ngữ nghĩa</strong> (xanh dương khi gợi ý, xanh lá khi thắng, đen khi khởi tạo lại) và khôi phục toàn bộ trạng thái ban đầu khi nhấn <strong>“Chơi lại”</strong>.
+</p>
+
+<pre><span class="kw">if</span> dung_vi_tri == <span class="num">4</span>:
+    nhan_ket_qua.config(text=<span class="str">f"Chúc mừng! Bạn đã đoán đúng số {bi_mat} sau {so_lan} lần."</span>, fg=<span class="str">"green"</span>)
+<span class="kw">else</span>:
+    nhan_ket_qua.config(text=<span class="str">f"{so_dung} số đúng, {dung_vi_tri} số đúng vị trí."</span>, fg=<span class="str">"blue"</span>)
+
+<span class="kw">def</span> <span class="fn">choi_lai</span>():
+    <span class="kw">global</span> bi_mat, so_lan, lich_su
+    bi_mat = <span class="str">""</span>.join(random.sample(<span class="str">"0123456789"</span>, <span class="num">4</span>))
+    so_lan = <span class="num">0</span>; lich_su = <span class="str">""</span>
+    o_nhap.delete(<span class="num">0</span>, tk.END)
+    nhan_ket_qua.config(text=<span class="str">"Đã tạo cửa sổ mới. Hãy đoán số!"</span>, fg=<span class="str">"black"</span>)
+    nhan_lich_su.config(text=<span class="str">""</span>)</pre>
+
+<div class="figure">
+  <div class="grid-3">
+    <div class="subfig">
+      <img src="images/state_blue.png" alt="Trạng thái gợi ý xanh dương">
+      <div class="subfig-cap">(a) Chưa đúng 4 vị trí → <code>fg="blue"</code></div>
+    </div>
+    <div class="subfig">
+      <img src="images/state_green.png" alt="Trạng thái chiến thắng xanh lá">
+      <div class="subfig-cap">(b) Đúng 4 vị trí → <code>fg="green"</code></div>
+    </div>
+    <div class="subfig">
+      <img src="images/state_reset.png" alt="Trạng thái Chơi lại">
+      <div class="subfig-cap">(c) Nhấn “Chơi lại” → xóa lịch sử, <code>fg="black"</code></div>
+    </div>
+  </div>
+  <div class="figcaption"><b>Hình 6.1:</b> Minh họa 3 trạng thái phản hồi màu sắc của nhãn <code>nhan_ket_qua</code> khi đang chơi, thắng và đặt lại.</div>
+</div>
+
+<div class="figure">
+  <svg viewBox="0 0 700 115" width="96%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <defs>
+      <marker id="ar4" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L7,3 z" fill="#475569"/>
+      </marker>
+    </defs>
+    <rect x="12" y="34" width="128" height="46" rx="6" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+    <text x="76" y="53" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0F172A">Khởi đầu / Chơi lại</text>
+    <text x="76" y="69" text-anchor="middle" font-size="8.5" fill="#334155">Chữ đen (black)</text>
+
+    <line x1="140" y1="48" x2="188" y2="28" stroke="#DC2626" stroke-width="1.5" marker-end="url(#ar4)"/>
+    <line x1="140" y1="65" x2="188" y2="85" stroke="#2563EB" stroke-width="1.5" marker-end="url(#ar4)"/>
+
+    <rect x="192" y="8" width="145" height="40" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="264" y="25" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991B1B">Lỗi nhập liệu</text>
+    <text x="264" y="39" text-anchor="middle" font-size="8.5" fill="#B91C1C">Chữ đỏ (fg="red")</text>
+
+    <rect x="192" y="65" width="145" height="40" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="264" y="82" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1E40AF">Đoán sai vị trí</text>
+    <text x="264" y="96" text-anchor="middle" font-size="8.5" fill="#1D4ED8">Chữ xanh dương (blue)</text>
+
+    <line x1="337" y1="85" x2="395" y2="85" stroke="#16A34A" stroke-width="1.6" marker-end="url(#ar4)"/>
+    <text x="366" y="77" text-anchor="middle" font-size="8" font-weight="bold" fill="#166534">đúng=4</text>
+
+    <rect x="398" y="65" width="145" height="40" rx="6" fill="#ECFDF5" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="470" y="82" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">Chiến thắng!</text>
+    <text x="470" y="96" text-anchor="middle" font-size="8.5" fill="#15803D">Chữ xanh lá (green)</text>
+
+    <line x1="543" y1="85" x2="585" y2="57" stroke="#475569" stroke-width="1.5" marker-end="url(#ar4)"/>
+    <rect x="588" y="34" width="102" height="46" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <text x="639" y="53" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400E">Bấm "Chơi lại"</text>
+    <text x="639" y="69" text-anchor="middle" font-size="8.5" fill="#78350F">Về trạng thái đầu</text>
+  </svg>
+  <div class="figcaption"><b>Hình 6.2:</b> Sơ đồ chuyển đổi trạng thái màu sắc của giao diện theo hành động người chơi.</div>
+</div>
+
+<div class="page-break"></div>
+<h2 class="sub-title">6.2. Vai trò của từ khóa <code>global</code> khi cập nhật và đặt lại trò chơi</h2>
+<p>
+  Trong Python, nếu một hàm muốn <strong>gán lại giá trị mới</strong> cho các biến khai báo ở ngoài hàm (như <code>bi_mat</code>, <code>so_lan</code>, <code>lich_su</code>), hàm đó phải khai báo <code>global</code> ở đầu hàm. Trong khi đó, các widget như <code>o_nhap</code> hay <code>nhan_ket_qua</code> chỉ gọi phương thức (<code>.config()</code>, <code>.delete()</code>) chứ không gán lại biến nên không cần liệt kê trong <code>global</code>.
+</p>
+
+<div class="figure">
+  <svg viewBox="0 0 680 120" width="95%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <defs>
+      <marker id="ar6" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L7,3 z" fill="#1E3A8A"/>
+      </marker>
+    </defs>
+    <rect x="20" y="18" width="180" height="84" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+    <text x="110" y="38" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E3A8A">Biến toàn cục (Module)</text>
+    <text x="110" y="57" text-anchor="middle" font-size="9.5" font-family="Consolas" fill="#334155">bi_mat = "1793"</text>
+    <text x="110" y="73" text-anchor="middle" font-size="9.5" font-family="Consolas" fill="#334155">so_lan = 0</text>
+    <text x="110" y="89" text-anchor="middle" font-size="9.5" font-family="Consolas" fill="#334155">lich_su = ""</text>
+
+    <line x1="200" y1="42" x2="265" y2="30" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#ar6)"/>
+    <line x1="200" y1="78" x2="265" y2="90" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#ar6)"/>
+
+    <rect x="270" y="8" width="390" height="46" rx="6" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="285" y="27" font-size="9.5" font-weight="bold" fill="#065F46">Hàm doan_so(): global so_lan, lich_su</text>
+    <text x="285" y="43" font-size="8.8" fill="#334155">Đọc bi_mat (không đổi), nhưng CỘNG THÊM vào so_lan (+1) và lich_su (+=...)</text>
+
+    <rect x="270" y="66" width="390" height="46" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <text x="285" y="85" font-size="9.5" font-weight="bold" fill="#92400E">Hàm choi_lai(): global bi_mat, so_lan, lich_su</text>
+    <text x="285" y="101" font-size="8.8" fill="#334155">GÁN MỚI cả 3 biến: tạo bi_mat mới, đặt so_lan = 0, xóa lich_su = ""</text>
+  </svg>
+  <div class="figcaption"><b>Hình 6.3:</b> Minh họa phạm vi truy cập và chỉnh sửa biến toàn cục giữa hai hàm sự kiện.</div>
+</div>
+
+<div class="callout callout-warn">
+  <strong>Điều gì xảy ra nếu quên từ khóa <code>global</code>?</strong>
+  Nếu bỏ dòng <code>global so_lan, lich_su</code> trong <code>doan_so()</code>, câu lệnh <code>so_lan += 1</code> sẽ làm Python hiểu nhầm <code>so_lan</code> là biến cục bộ chưa khởi tạo và ném ra lỗi <code>UnboundLocalError</code> ngay khi người chơi bấm nút “Kiểm tra” lần đầu tiên.
+</div>
+
+<div class="figure">
+  <div class="grid-2">
+    <div class="subfig">
+      <img src="images/state_green.png" alt="Trạng thái vừa thắng" style="max-width: 225px;">
+      <div class="subfig-cap">(a) Ngay khi thắng: <code>so_lan=4</code>, có 4 dòng lịch sử</div>
+    </div>
+    <div class="subfig">
+      <img src="images/state_reset.png" alt="Ngay sau khi bấm Chơi lại" style="max-width: 225px;">
+      <div class="subfig-cap">(b) Sau khi bấm “Chơi lại”: <code>so_lan=0</code>, xóa sạch lịch sử</div>
+    </div>
+  </div>
+  <div class="figcaption"><b>Hình 6.4:</b> Đối chiếu trực quan hiệu quả của hàm <code>choi_lai()</code> khi chuyển từ ván thắng sang ván mới.</div>
+</div>
+
+<!-- ==================== PHẦN 7 ==================== -->
+<div class="page-break"></div>
+<h1 class="sec-title">Phần 7. Tổng kết kỹ thuật 5.1, Hạn chế &amp; Hướng cải tiến</h1>
+
+<h2 class="sub-title">7.1. Bảng tổng hợp các thành phần Tkinter đã vận dụng</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 24%;">Thành phần Tkinter</th>
+      <th style="width: 28%;">Vị trí trong <code>timsobimat.py</code></th>
+      <th style="width: 48%;">Kiến thức chuyên đề 5.1 được minh họa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>tk.Tk()</code>, <code>title()</code>, <code>geometry()</code></td>
+      <td>Dòng 44–46</td>
+      <td>Khởi tạo cửa sổ chính, đặt tiêu đề và kích thước <code>360x450</code>.</td>
+    </tr>
+    <tr>
+      <td><code>tk.Label</code> + <code>.config()</code></td>
+      <td>Dòng 48–49, 57–61, 13, 27, 31</td>
+      <td>Hiển thị chữ tĩnh/động, phông chữ, căn lề trái và đổi màu chữ.</td>
+    </tr>
+    <tr>
+      <td><code>tk.Entry</code> + <code>.get()</code>, <code>.delete()</code></td>
+      <td>Dòng 51–52, 10, 28, 40</td>
+      <td>Nhận dữ liệu một dòng từ người dùng và xóa trắng sau mỗi lượt.</td>
+    </tr>
+    <tr>
+      <td><code>tk.Button</code> + <code>command=</code></td>
+      <td>Dòng 54–55</td>
+      <td>Kích hoạt hàm xử lý sự kiện (<code>doan_so</code>, <code>choi_lai</code>) khi bấm chuột.</td>
+    </tr>
+    <tr>
+      <td><code>.pack(pady=...)</code> &amp; <code>mainloop()</code></td>
+      <td>Dòng 48–63</td>
+      <td>Xếp dọc tuần tự các widget và chạy vòng lặp sự kiện GUI.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 class="sub-title">7.2. Quan sát hạn chế thực tế &amp; Bản giao diện cải tiến</h2>
+<p>
+  Qua kiểm thử trực quan ứng dụng gốc, có thể nhận thấy 3 điểm hạn chế nhỏ dễ nâng cấp: (1) khi chơi kéo dài trên 14–15 lượt, chuỗi văn bản trong <code>nhan_lich_su</code> bị dài quá chiều cao <code>450px</code> và bị cắt mất các dòng dưới (Hình 7.1a); (2) người chơi phải di chuột bấm nút <em>“Kiểm tra”</em> thay vì nhấn phím <code>Enter</code> (<code>bind("&lt;Return&gt;", ...)</code>); (3) nút <em>“Kiểm tra”</em> chưa tự khóa (<code>state="disabled"</code>) sau khi đã đoán trúng.
+</p>
+
+<div class="figure">
+  <div class="grid-2">
+    <div class="subfig">
+      <img src="images/limit_overflow.png" alt="Tràn lịch sử ở bản gốc" style="max-width: 235px;">
+      <div class="subfig-cap">(a) Bản gốc: Chơi 17 lượt bị tràn khỏi khung <code>360x450</code></div>
+    </div>
+    <div class="subfig">
+      <img src="images/improved_ui.png" alt="Giao diện cải tiến" style="max-width: 245px;">
+      <div class="subfig-cap">(b) Bản cải tiến: Dùng <code>Listbox</code> + <code>Scrollbar</code> &amp; <code>ttk.Entry</code></div>
+    </div>
+  </div>
+  <div class="figcaption"><b>Hình 7.1:</b> So sánh trực quan vấn đề tràn khung ở bản gốc (trái) với bản cải tiến dùng thanh cuộn và bố cục hiện đại (phải).</div>
+</div>
+
+<div class="split-code-img">
+  <div>
+    <h2 class="sub-title" style="margin-top: 0;">7.3. Minh họa cải tiến khóa nút khi đã thắng</h2>
+    <p>
+      Ở bản gốc, sau khi người chơi đoán đúng số bí mật, nút <em>“Kiểm tra”</em> vẫn bấm được nếu nhập số mới. Khi bổ sung thuộc tính <code>state="disabled"</code> cho nút <em>“Kiểm tra”</em> và ô nhập ngay tại nhánh thắng (<code>dung_vi_tri == 4</code>), giao diện tự động khóa thao tác và hướng sự chú ý vào nút <strong>“Chơi lại”</strong>.
+    </p>
+    <pre><span class="cmt"># Mở khóa lại trong choi_lai()</span>
+btn_kiem_tra.config(state=<span class="str">"normal"</span>)
+o_nhap.config(state=<span class="str">"normal"</span>)</pre>
+  </div>
+  <div class="figure">
+    <img src="images/improved_win_disabled.png" alt="Khóa nút Kiểm tra khi thắng" style="max-width: 235px;">
+    <div class="figcaption"><b>Hình 7.2:</b> Nút <em>“Kiểm tra”</em> tự động vô hiệu hóa sau khi chiến thắng.</div>
+  </div>
+</div>
+
+<div class="figure">
+  <svg viewBox="0 0 700 120" width="96%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <rect x="255" y="42" width="190" height="36" rx="18" fill="#1E3A8A"/>
+    <text x="350" y="64" text-anchor="middle" font-size="10.5" font-weight="bold" fill="white">5.1 Tkinter — timsobimat.py</text>
+
+    <line x1="255" y1="52" x2="170" y2="26" stroke="#2563EB" stroke-width="1.6"/>
+    <line x1="255" y1="68" x2="170" y2="94" stroke="#0F766E" stroke-width="1.6"/>
+    <line x1="445" y1="52" x2="530" y2="26" stroke="#D97706" stroke-width="1.6"/>
+    <line x1="445" y1="68" x2="530" y2="94" stroke="#DB2777" stroke-width="1.6"/>
+
+    <rect x="14" y="8" width="156" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="92" y="24" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1E3A8A">1. Cửa sổ &amp; Vòng lặp</text>
+    <text x="92" y="38" text-anchor="middle" font-size="8.5" fill="#334155">Tk(), geometry(), mainloop()</text>
+
+    <rect x="14" y="76" width="156" height="36" rx="6" fill="#ECFDF5" stroke="#0F766E"/>
+    <text x="92" y="92" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065F46">2. Widget cơ bản</text>
+    <text x="92" y="106" text-anchor="middle" font-size="8.5" fill="#334155">Label, Entry, Button</text>
+
+    <rect x="530" y="8" width="156" height="36" rx="6" fill="#FFFBEB" stroke="#D97706"/>
+    <text x="608" y="24" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400E">3. Bố cục &amp; Khoảng đệm</text>
+    <text x="608" y="38" text-anchor="middle" font-size="8.5" fill="#78350F">pack(pady=...), justify</text>
+
+    <rect x="530" y="76" width="156" height="36" rx="6" fill="#FCE7F3" stroke="#DB2777"/>
+    <text x="608" y="92" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9D174D">4. Sự kiện &amp; Cập nhật</text>
+    <text x="608" y="106" text-anchor="middle" font-size="8.5" fill="#831843">command=, .config(), .delete()</text>
+  </svg>
+  <div class="figcaption"><b>Hình 7.3:</b> Sơ đồ tư duy tổng kết 4 trụ cột kiến thức chủ đề 5.1 thể hiện qua <code>timsobimat.py</code>.</div>
+</div>
+
+<h2 class="sub-title">7.4. Định hướng nâng cấp kiến trúc sang Hướng đối tượng (OOP)</h2>
+<p>
+  Khi mở rộng thành phần mềm lớn (thêm bảng xếp hạng, hẹn giờ đếm ngược hoặc nhiều màn hình), việc chuyển từ các biến toàn cục sang một lớp kế thừa <code>tk.Tk</code> giúp mã nguồn sạch và dễ bảo trì hơn.
+</p>
+
+<div class="figure">
+  <svg viewBox="0 0 680 115" width="95%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <rect x="18" y="14" width="280" height="88" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <text x="158" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400E">Bản hiện tại (Thủ tục — 63 dòng)</text>
+    <text x="32" y="54" font-size="8.8" fill="#334155">• Dữ liệu dùng biến global (bi_mat, so_lan)</text>
+    <text x="32" y="71" font-size="8.8" fill="#334155">• Hàm doan_so(), choi_lai() viết ở mức module</text>
+    <text x="32" y="88" font-size="8.8" fill="#166534">✓ Rất ngắn gọn, dễ học cho người mới bắt đầu</text>
+
+    <text x="340" y="64" text-anchor="middle" font-size="18" font-weight="bold" fill="#2563EB">⇒</text>
+
+    <rect x="380" y="14" width="282" height="88" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="521" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E3A8A">Hướng mở rộng (OOP — class DoanSoApp)</text>
+    <text x="394" y="54" font-size="8.8" fill="#334155">• Kế thừa tk.Tk, lưu self.bi_mat, self.so_lan</text>
+    <text x="394" y="71" font-size="8.8" fill="#334155">• Phương thức self.doan_so(), self.choi_lai()</text>
+    <text x="394" y="88" font-size="8.8" fill="#1E40AF">✓ Không cần global, dễ thêm nhiều màn hình</text>
+  </svg>
+  <div class="figcaption"><b>Hình 7.4:</b> So sánh trực quan kiến trúc thủ tục hiện tại của <code>timsobimat.py</code> và hướng mở rộng OOP.</div>
+</div>
+
+<div class="callout callout-tip">
+  <strong>Kết luận:</strong>
+  Với chỉ 63 dòng mã nguồn thuần Python, <code>timsobimat.py</code> là một ví dụ thực hành chuẩn mực cho bài học <strong>5.1. Lập trình giao diện GUI cơ bản bằng Tkinter</strong>. Ứng dụng thể hiện trọn vẹn quy trình từ khởi tạo cửa sổ <code>Tk</code>, sắp xếp widget bằng <code>pack()</code>, bắt sự kiện nút bấm qua <code>command</code>, kiểm tra hợp lệ dữ liệu cho tới cập nhật động giao diện theo thời gian thực.
+</div>
+
+</body>
+</html>
